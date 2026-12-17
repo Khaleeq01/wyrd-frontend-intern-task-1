@@ -358,6 +358,7 @@ button {
 /* Alert Banner (Overloaded 5x or Local Edits) */
 .notice-banner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
@@ -561,7 +562,7 @@ button {
 .lens-row {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(70px, 1fr) auto;
+  grid-template-columns: minmax(0, 1.5fr) minmax(56px, 0.85fr) auto;
   align-items: center;
   gap: var(--space-3);
   padding: 7px var(--space-2);
@@ -1129,9 +1130,10 @@ button {
 
 .group-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-3);
   padding: var(--space-3) var(--space-4);
   background: var(--bg-subtle);
   border-top: 1px solid var(--border);
@@ -1141,7 +1143,17 @@ button {
 
 .group-footer-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
+}
+
+.queue-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
 }
 
 .btn-secondary {
@@ -1365,6 +1377,12 @@ button {
   color: var(--ink);
 }
 
+@media (max-width: 1180px) {
+  .lenses-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Tablet & Laptop-narrow breakpoint */
 @media (max-width: 1040px) {
   .sidebar {
@@ -1495,7 +1513,16 @@ button {
     grid-area: due;
     flex-direction: row;
     align-items: baseline;
+    justify-content: flex-end;
     gap: 6px;
+  }
+
+  .filter-select {
+    min-height: 38px;
+  }
+
+  .segmented-btn {
+    padding: 5px 8px;
   }
 
   .work-owners {

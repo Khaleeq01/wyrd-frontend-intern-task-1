@@ -164,9 +164,33 @@ export function WorkQueue({
   }
 
   const defaultRowCap = isOverloaded || totalFiltered > 75 ? PAGE_STEP : 60;
+  const allExpanded = groups.every((group) =>
+    openMap[group.key] !== undefined
+      ? openMap[group.key]
+      : hasActiveFilters
+      ? true
+      : group.defaultOpen
+  );
+
+  const toggleAllGroups = () => {
+    const nextState = !allExpanded;
+    const updated = {};
+    for (const group of groups) {
+      updated[group.key] = nextState;
+    }
+    setOpenMap(updated);
+  };
 
   return (
     <section className="queue-container" aria-label="Work queue">
+      {groups.length > 1 && (
+        <div className="queue-controls-bar">
+          <span>{groups.length} sections · click any job row for full details</span>
+          <button type="button" className="text-link-btn" onClick={toggleAllGroups}>
+            {allExpanded ? "Collapse all sections" : "Expand all sections"}
+          </button>
+        </div>
+      )}
       {groups.map((group) => {
         const isOpen =
           openMap[group.key] !== undefined
