@@ -15,6 +15,8 @@ const metaJson = JSON.parse(
 
 describe("App integration tests", () => {
   beforeEach(() => {
+    localStorage.clear();
+    document.documentElement.setAttribute("data-theme", "light");
     globalThis.fetch = vi.fn((url) => {
       if (String(url).includes("work-items.json")) {
         return Promise.resolve({
@@ -71,10 +73,18 @@ describe("App integration tests", () => {
       expect(screen.getByRole("heading", { name: "All work" })).toBeTruthy();
     });
 
-    // Theme toggle switches data-theme on html
-    const themeBtn = screen.getByRole("button", { name: /Switch to dark theme/i });
-    fireEvent.click(themeBtn);
+    // Initial theme is light; toggle switch moves between light and dark
+    const themeSwitch = screen.getByRole("switch", { name: /Theme toggle/i });
+    expect(document.documentElement.getAttribute("data-theme")).toBe("light");
+    expect(themeSwitch.getAttribute("aria-checked")).toBe("false");
+
+    fireEvent.click(themeSwitch);
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+    expect(themeSwitch.getAttribute("aria-checked")).toBe("true");
+
+    fireEvent.click(themeSwitch);
+    expect(document.documentElement.getAttribute("data-theme")).toBe("light");
+    expect(themeSwitch.getAttribute("aria-checked")).toBe("false");
 
     // Search filters real items (e.g., WRD-104)
     const searchInput = screen.getByRole("searchbox", { name: "Search jobs" });

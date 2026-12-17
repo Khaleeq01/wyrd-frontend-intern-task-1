@@ -38,20 +38,30 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [theme, setTheme] = useState(() => {
-    if (typeof document !== "undefined") {
-      return document.documentElement.getAttribute("data-theme") || "light";
+    try {
+      const saved = localStorage.getItem("studio-theme-mode");
+      if (saved === "dark" || saved === "light") return saved;
+    } catch {
+      // ignore storage errors in restricted contexts
     }
     return "light";
   });
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    try {
-      localStorage.setItem("studio-theme", theme);
-    } catch {
-      // ignore storage errors in restricted contexts
-    }
   }, [theme]);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => {
+      const next = prev === "light" ? "dark" : "light";
+      try {
+        localStorage.setItem("studio-theme-mode", next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     let active = true;
@@ -271,12 +281,25 @@ export default function App() {
 
               <button
                 type="button"
-                className="theme-btn"
-                onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
-                aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+                role="switch"
+                aria-checked={theme === "dark"}
+                className={`theme-toggle ${theme === "dark" ? "is-dark" : ""}`}
+                onClick={handleToggleTheme}
+                aria-label={`Theme toggle: currently ${theme} mode, switch to ${
+                  theme === "light" ? "dark" : "light"
+                } mode`}
               >
-                {theme === "light" ? <MoonIcon /> : <SunIcon />}
-                <span>{theme === "light" ? "Dark" : "Light"}</span>
+                <span className={`theme-option ${theme === "light" ? "is-active" : ""}`}>
+                  <SunIcon size={13} />
+                  <span>Light</span>
+                </span>
+                <span className="theme-switch-track" aria-hidden="true">
+                  <span className="theme-switch-thumb" />
+                </span>
+                <span className={`theme-option ${theme === "dark" ? "is-active" : ""}`}>
+                  <MoonIcon size={13} />
+                  <span>Dark</span>
+                </span>
               </button>
             </div>
           </header>

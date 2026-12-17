@@ -336,23 +336,68 @@ button {
   color: var(--danger);
 }
 
-.theme-btn {
+.theme-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
+  gap: 7px;
+  padding: 5px 10px;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   background: var(--bg-surface);
-  color: var(--ink-soft);
+  color: var(--ink-muted);
   font-size: var(--text-xs);
   font-weight: 500;
   box-shadow: var(--shadow-sm);
+  transition: border-color var(--duration-fast) var(--ease), background var(--duration-fast) var(--ease);
 }
 
-.theme-btn:hover {
-  color: var(--ink);
+.theme-toggle:hover {
   border-color: var(--border-strong);
+}
+
+.theme-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-muted);
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.theme-option.is-active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.theme-switch-track {
+  position: relative;
+  width: 30px;
+  height: 17px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+  transition: background var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease);
+}
+
+.theme-toggle.is-dark .theme-switch-track {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+}
+
+.theme-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  transition: transform var(--duration-fast) var(--ease), background var(--duration-fast) var(--ease);
+}
+
+.theme-toggle.is-dark .theme-switch-thumb {
+  transform: translateX(13px);
+  background: var(--accent);
 }
 
 /* Alert Banner (Overloaded 5x or Local Edits) */
