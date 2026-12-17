@@ -169,6 +169,7 @@
       "brand": "Kestrel EV",
       "type": "Script",
       "status": "blocked",
+      "blocker": "Waiting on Kestrel EV range & charging spec sign-off",
       "priority": "normal",
       "owners": [
         "MK",
@@ -261,6 +262,7 @@
       "brand": "Kestrel EV",
       "type": "Shoot Prep",
       "status": "blocked",
+      "blocker": "Pending test-track permit confirmation from client",
       "priority": "low",
       "owners": [
         "JT",
@@ -275,6 +277,7 @@
       "brand": "Bloom Men",
       "type": "Final Delivery",
       "status": "blocked",
+      "blocker": "Blocked on Bloom Men colour grade approval (WRD-125)",
       "priority": "normal",
       "owners": [
         "AK"
@@ -366,6 +369,7 @@
       "brand": "Bloom Men",
       "type": "Shoot Prep",
       "status": "blocked",
+      "blocker": "Awaiting studio lock & talent wardrobe confirmation",
       "priority": "normal",
       "owners": [
         "MK",
