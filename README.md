@@ -18,12 +18,6 @@ npm run build
 npm run preview
 ```
 
-Run the test suite (domain logic + React DOM integration tests):
-
-```bash
-npm test
-```
-
 ## Features implemented
 
 - **10 AM Triage Hierarchy:** KPI strip (`Needs action now`, `Due today`, `Waiting on client`, `Studio pipeline`), Client Risk & Team Load lenses, and action-first grouped queue (`Needs immediate action` → `Due today` → `Next 7 days` → `Scheduled later` → `Completed`).
