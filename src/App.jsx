@@ -205,8 +205,8 @@ export default function App() {
     filters.client !== "all"
       ? filters.client
       : filters.stage !== "all"
-      ? filters.stage
-      : "All work";
+        ? filters.stage
+        : "All work";
 
   return (
     <div className="app-shell">
@@ -270,9 +270,8 @@ export default function App() {
                 </button>
                 <button
                   type="button"
-                  className={`segmented-btn ${
-                    datasetMode === "overloaded" ? "is-active is-overload" : ""
-                  }`}
+                  className={`segmented-btn ${datasetMode === "overloaded" ? "is-active is-overload" : ""
+                    }`}
                   onClick={() => handleModeSwitch("overloaded")}
                 >
                   5x Load (250)
@@ -285,20 +284,12 @@ export default function App() {
                 aria-checked={theme === "dark"}
                 className={`theme-toggle ${theme === "dark" ? "is-dark" : ""}`}
                 onClick={handleToggleTheme}
-                aria-label={`Theme toggle: currently ${theme} mode, switch to ${
-                  theme === "light" ? "dark" : "light"
-                } mode`}
+                aria-label={`Theme toggle: currently ${theme} mode, switch to ${theme === "light" ? "dark" : "light"
+                  } mode`}
               >
-                <span className={`theme-option ${theme === "light" ? "is-active" : ""}`}>
-                  <SunIcon size={13} />
-                  <span>Light</span>
-                </span>
+                <SunIcon size={13} />
                 <span className="theme-switch-track" aria-hidden="true">
                   <span className="theme-switch-thumb" />
-                </span>
-                <span className={`theme-option ${theme === "dark" ? "is-active" : ""}`}>
-                  <MoonIcon size={13} />
-                  <span>Dark</span>
                 </span>
               </button>
             </div>
